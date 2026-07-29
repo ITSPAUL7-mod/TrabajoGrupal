@@ -85,4 +85,5 @@ public class ReservaVehiculoResources {
     public ReservaVehiculo buscarPorPlacaVehiculo(@PathParam("placa") String placa) {
         return this.rs.buscarPorPlaca(placa);
     }
+    
 }

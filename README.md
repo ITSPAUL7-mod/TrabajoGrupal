@@ -1,6 +1,6 @@
 # Sistema de Reserva de Vehículos — Quarkus
 
-Proyecto backend en Java 25 + Quarkus (RESTEasy Reactive + Jackson, Hibernate ORM con Panache, JDBC PostgreSQL) para un sistema de reserva de vehículos con 7 entidades relacionadas.
+Proyecto backend en Java 25 + Quarkus (RESTEasy Reactive + Jackson, Hibernate ORM con Panache, JDBC PostgreSQL) para un sistema de reserva de vehículos con 6 entidades.
 
 ## 1. Requisitos previos
 

@@ -50,7 +50,6 @@ public class Vehiculo extends PanacheEntityBase {
     @OneToMany(mappedBy = "vehiculo", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ReservaVehiculo> reservas = new ArrayList<>();
 
-    
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "veh_sucursal_id")
     private Sucursal sucursal;

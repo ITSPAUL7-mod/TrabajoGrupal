@@ -11,7 +11,6 @@ import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
 import uce.edu.ec.api.application.service.VehiculoService;
 import uce.edu.ec.api.domain.model.Vehiculo;
-import uce.edu.ec.api.domain.model.Vendedor;
 
 @Path("/vehiculos")
 public class VehiculoResources {
