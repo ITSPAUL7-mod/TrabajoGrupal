@@ -65,8 +65,8 @@ public class SucursalResources {
     }
 
     // http://localhost:8080/sucursales/porId/
-    @GET
     @Path("/porId/")
+    @GET
     public Sucursal buscarSinId() {
         return this.ss.buscarSucursalId(null);
     }

@@ -120,8 +120,6 @@ public class VendedorService {
         }
     }
 
-   
-
     public void eliminarPorCedula(String cedula) {
         this.buscarPorCedula(cedula);
         this.vri.delete("cedulaVendedor", cedula); 

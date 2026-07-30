@@ -1,0 +1,184 @@
+6.1 Sucursales
+JSON
+[
+  {
+    "nombre": "Sucursal Norte",
+    "ciudad": "Quito",
+    "direccion": "Av. Galo Plaza Lasso N45-12"
+  },
+  {
+    "nombre": "Sucursal Cumbayá",
+    "ciudad": "Quito",
+    "direccion": "Av. Interoceánica Km 8"
+  },
+  {
+    "nombre": "Sucursal Centro",
+    "ciudad": "Quito",
+    "direccion": "Calle Guayaquil y Olmedo"
+  },
+  {
+    "nombre": "Sucursal Guayaquil Samborondón",
+    "ciudad": "Guayaquil",
+    "direccion": "Av. Samborondón Km 2.5"
+  },
+  {
+    "nombre": "Sucursal Cuenca Ejido",
+    "ciudad": "Cuenca",
+    "direccion": "Av. Remigio Crespo 4-15"
+  }
+]
+6.2 usuarios
+JSON
+[
+  {
+    "cedula": "1712345678",
+    "nombre": "Carlos Mendoza",
+    "correo": "carlos.mendoza@mail.com",
+    "telefono": "0991234567"
+  },
+  {
+    "cedula": "1723456789",
+    "nombre": "Ana Lucía Gómez",
+    "correo": "ana.gomez@mail.com",
+    "telefono": "0987654321"
+  },
+  {
+    "cedula": "1734567890",
+    "nombre": "Mateo Andrade",
+    "correo": "mateo.andrade@mail.com",
+    "telefono": "0998887766"
+  },
+  {
+    "cedula": "1745678901",
+    "nombre": "Sofia Villacís",
+    "correo": "sofia.villacis@mail.com",
+    "telefono": "0981122334"
+  },
+  {
+    "cedula": "1756789012",
+    "nombre": "David Paredes",
+    "correo": "david.paredes@mail.com",
+    "telefono": "0979988776"
+  }
+]
+6.3 vendedores
+JSON
+[
+  {
+    "cedulaVendedor": "1790000001",
+    "nombre": "Roberto Benítez",
+    "telefono": "0991112233"
+  },
+  {
+    "cedulaVendedor": "1790000002",
+    "nombre": "Elena Torres",
+    "telefono": "0992223344"
+  },
+  {
+    "cedulaVendedor": "1790000003",
+    "nombre": "Gabriel Morales",
+    "telefono": "0993334455"
+  },
+  {
+    "cedulaVendedor": "1790000004",
+    "nombre": "Patricia Silva",
+    "telefono": "0994445566"
+  },
+  {
+    "cedulaVendedor": "1790000005",
+    "nombre": "Fernando Castro",
+    "telefono": "0995556677"
+  }
+]
+6.4 vehiculos
+Relaciona cada vehículo con el ID de una sucursal existente.
+
+JSON
+[
+  {
+    "placa": "PBA-1023",
+    "marca": "Chevrolet",
+    "modelo": "Sail",
+    "anio": 2022,
+    "estadoDisponibilidad": "DISPONIBLE",
+    "sucursal": { "id": 1 }
+  },
+  {
+    "placa": "PBC-4589",
+    "marca": "Toyota",
+    "modelo": "Yaris",
+    "anio": 2023,
+    "estadoDisponibilidad": "DISPONIBLE",
+    "sucursal": { "id": 1 }
+  },
+  {
+    "placa": "PBD-7812",
+    "marca": "Kia",
+    "modelo": "Rio",
+    "anio": 2021,
+    "estadoDisponibilidad": "DISPONIBLE",
+    "sucursal": { "id": 2 }
+  },
+  {
+    "placa": "GBA-3341",
+    "marca": "Hyundai",
+    "modelo": "Accent",
+    "anio": 2024,
+    "estadoDisponibilidad": "DISPONIBLE",
+    "sucursal": { "id": 3 }
+  },
+  {
+    "placa": "ABA-9011",
+    "marca": "Nissan",
+    "modelo": "Versa",
+    "anio": 2023,
+    "estadoDisponibilidad": "DISPONIBLE",
+    "sucursal": { "id": 4 }
+  }
+]
+6.5 Reservas-vehiculos
+El servicio busca cada relación por su clave única (cedula del usuario, cedulaVendedor del vendedor, y placa del vehículo), valida que el vehículo exista y esté DISPONIBLE, asigna la fecha y el estado CONFIRMADA, y cambia el estado del vehículo a RESERVADO.
+
+JSON
+[
+  {
+    "fechaInicio": "2026-08-01",
+    "fechaFin": "2026-08-05",
+    "total": 12000.00,
+    "usuario": { "cedula": "1712345678" },
+    "vendedor": { "cedulaVendedor": "1790000001" },
+    "vehiculo": { "placa": "PBA-1023" }
+  },
+  {
+    "fechaInicio": "2026-08-02",
+    "fechaFin": "2026-08-06",
+    "total": 7000.00,
+    "usuario": { "cedula": "1723456789" },
+    "vendedor": { "cedulaVendedor": "1790000002" },
+    "vehiculo": { "placa": "PBC-4589" }
+  },
+  {
+    "fechaInicio": "2026-08-05",
+    "fechaFin": "2026-08-10",
+    "total": 20000.00,
+    "usuario": { "cedula": "1734567890" },
+    "vendedor": { "cedulaVendedor": "1790000003" },
+    "vehiculo": { "placa": "PBD-7812" }
+  },
+  {
+    "fechaInicio": "2026-08-08",
+    "fechaFin": "2026-08-12",
+    "total": 30000.00,
+    "usuario": { "cedula": "1745678901" },
+    "vendedor": { "cedulaVendedor": "1790000004" },
+    "vehiculo": { "placa": "GBA-3341" }
+  },
+  {
+    "fechaInicio": "2026-08-10",
+    "fechaFin": "2026-08-15",
+    "total": 35000.00,
+    "usuario": { "cedula": "1756789012" },
+    "vendedor": { "cedulaVendedor": "1790000005" },
+    "vehiculo": { "placa": "ABA-9011" }
+  }
+]

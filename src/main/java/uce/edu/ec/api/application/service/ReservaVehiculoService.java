@@ -257,7 +257,6 @@ public class ReservaVehiculoService {
         return reserva;
     }
 
-
     public void cancelarReserva(Integer idReserva) {
         ReservaVehiculo reserva = this.rri.findById(idReserva);
         if (reserva == null) {

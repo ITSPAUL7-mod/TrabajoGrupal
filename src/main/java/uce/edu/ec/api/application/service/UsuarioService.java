@@ -70,7 +70,6 @@ public class UsuarioService {
         this.uri.persist(usuario);
     }
 
-    @Transactional
     public void crearUsuarios(List<Usuario> usuarios) {
 
         if (usuarios == null || usuarios.isEmpty()) {

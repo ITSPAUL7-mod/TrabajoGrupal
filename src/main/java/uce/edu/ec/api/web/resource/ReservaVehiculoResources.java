@@ -50,8 +50,8 @@ public class ReservaVehiculoResources {
     }
 
     // http://localhost:8080/reservas/actualizar/{id}
-    @PUT
     @Path("/actualizar/{id}")
+    @PUT
     public String actualizar(ReservaVehiculo reservaNueva, @PathParam("id") Integer id) {
         this.rs.actualizarReservaVehiculo(id, reservaNueva);
         return "Reserva de vehículo actualizada correctamente";
@@ -62,7 +62,7 @@ public class ReservaVehiculoResources {
     @DELETE
     public String eliminar(@PathParam("id") Integer id) {
         this.rs.eliminarReservaVehiculoId(id);
-        return "Reserva eliminada correctamente"; 
+        return "Reserva eliminada correctamente";
     }
 
     // http://localhost:8080/reservas/porCedulaUsuario/{cedula}

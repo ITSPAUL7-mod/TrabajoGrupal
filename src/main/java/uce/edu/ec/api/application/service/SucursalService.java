@@ -151,7 +151,7 @@ public class SucursalService {
     }
 
     public void eliminarSucursalId(Integer idSucursal) {
-        
+
         Sucursal sucursal = sri.findById(idSucursal);
         if (sucursal == null) {
             throw new WebApplicationException(
