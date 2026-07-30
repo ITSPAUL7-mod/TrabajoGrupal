@@ -69,6 +69,15 @@ public class VehiculoResources {
         this.vs.eliminarVehiculoId(id);
         return "Vehículo eliminado correctamente";
     }
+
+    // http://localhost:8080/vehiculos/eliminarporPlaca/{placa}
+    @Path("/eliminarporPlaca/{placa}")
+    @DELETE
+    public String eliminarporPlaca(@PathParam("placa") String placa) {
+        this.vs.eliminarVehiculoPlaca(placa);
+        return "Vehículo eliminado correctamente";
+    }
+
     // http://localhost:8080/vehiculos/porMarcayModelo/{marca}/{modelo}
     @Path("/porMarcayModelo/{marca}/{modelo}")
     @GET

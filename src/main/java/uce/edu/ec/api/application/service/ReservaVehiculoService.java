@@ -142,46 +142,63 @@ public class ReservaVehiculoService {
         return this.rri.findAll().list();
     }
 
-    public void actualizarReservaVehiculo(ReservaVehiculo reserva, Integer id) {
-        if (reserva == null) {
-            throw new IllegalArgumentException("Los datos para actualizar no pueden estar vacíos");
-        }
-        ReservaVehiculo base = this.buscarReservaVehiculoId(id);
+    @Transactional
+    public void actualizarReservaVehiculo(Integer id, ReservaVehiculo reserva) {
 
-        if (base == null) {
-            throw new IllegalArgumentException("No se encontró la reserva con ID: " + id);
+        ReservaVehiculo reservaExistente = this.rri.findById(id);
+        if (reservaExistente == null) {
+            throw new WebApplicationException("No existe la reserva con ID: " + id, 404);
         }
+
+        if (reserva.getUsuario() != null && reserva.getUsuario().getCedula() != null) {
+            Usuario nuevoUsuario = this.uri.find("cedula", reserva.getUsuario().getCedula()).firstResult();
+            if (nuevoUsuario == null) {
+                throw new WebApplicationException(
+                        "No existe un usuario con la cédula " + reserva.getUsuario().getCedula(), 404);
+            }
+            reservaExistente.setUsuario(nuevoUsuario);
+        }
+
+        if (reserva.getVendedor() != null && reserva.getVendedor().getCedulaVendedor() != null) {
+            Vendedor nuevoVendedor = this.vri.find("cedulaVendedor", reserva.getVendedor().getCedulaVendedor())
+                    .firstResult();
+            if (nuevoVendedor == null) {
+                throw new WebApplicationException(
+                        "No existe un vendedor con la cédula " + reserva.getVendedor().getCedulaVendedor(), 404);
+            }
+            reservaExistente.setVendedor(nuevoVendedor);
+        }
+
+        if (reserva.getVehiculo() != null && reserva.getVehiculo().getPlaca() != null) {
+
+            if (!reservaExistente.getVehiculo().getPlaca().equals(reserva.getVehiculo().getPlaca())) {
+
+                Vehiculo nuevoVehiculo = this.vhri.find("placa", reserva.getVehiculo().getPlaca()).firstResult();
+                if (nuevoVehiculo == null) {
+                    throw new WebApplicationException(
+                            "No existe un vehículo con la placa " + reserva.getVehiculo().getPlaca(), 404);
+                }
+
+                if (nuevoVehiculo.getEstadoDisponibilidad() != EstadoDisponibilidad.DISPONIBLE) {
+                    throw new WebApplicationException(
+                            "El vehículo con placa " + nuevoVehiculo.getPlaca() + " no está disponible", 400);
+                }
+
+                reservaExistente.getVehiculo().setEstadoDisponibilidad(EstadoDisponibilidad.DISPONIBLE);
+
+                nuevoVehiculo.setEstadoDisponibilidad(EstadoDisponibilidad.RESERVADO);
+                reservaExistente.setVehiculo(nuevoVehiculo);
+            }
+        }
+
         if (reserva.getFechaInicio() != null) {
-            base.setFechaInicio(reserva.getFechaInicio());
+            reservaExistente.setFechaInicio(reserva.getFechaInicio());
         }
         if (reserva.getFechaFin() != null) {
-            base.setFechaFin(reserva.getFechaFin());
-        }
-        if (reserva.getEstado() != null) {
-            base.setEstado(reserva.getEstado());
+            reservaExistente.setFechaFin(reserva.getFechaFin());
         }
         if (reserva.getTotal() != null) {
-            base.setTotal(reserva.getTotal());
-        }
-        if (reserva.getVehiculo() != null && base.getVehiculo() != null) {
-            if (reserva.getVehiculo().getMarca() != null) {
-                base.getVehiculo().setMarca(reserva.getVehiculo().getMarca());
-            }
-            if (reserva.getVehiculo().getAnio() != null) {
-                base.getVehiculo().setAnio(reserva.getVehiculo().getAnio());
-            }
-            if (reserva.getVehiculo().getModelo() != null) {
-                base.getVehiculo().setModelo(reserva.getVehiculo().getModelo());
-            }
-            if (reserva.getVehiculo().getEstadoDisponibilidad() != null) {
-                base.getVehiculo().setEstadoDisponibilidad(reserva.getVehiculo().getEstadoDisponibilidad());
-            }
-        }
-        if (base.getVehiculo() != null) {
-            if (EstadoDisponibilidad.CANCELADA.equals(base.getEstado())
-                    || EstadoDisponibilidad.FINALIZADA.equals(base.getEstado())) {
-                base.getVehiculo().setEstadoDisponibilidad(EstadoDisponibilidad.DISPONIBLE);
-            }
+            reservaExistente.setTotal(reserva.getTotal());
         }
     }
 

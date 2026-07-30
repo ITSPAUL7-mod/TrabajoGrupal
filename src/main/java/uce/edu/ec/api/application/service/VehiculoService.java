@@ -12,6 +12,7 @@ import uce.edu.ec.api.application.service.interceptor.Auditar;
 import uce.edu.ec.api.domain.model.EstadoDisponibilidad;
 import uce.edu.ec.api.domain.model.Sucursal;
 import uce.edu.ec.api.domain.model.Vehiculo;
+import uce.edu.ec.api.infraestructure.repository.ReservaVehiculoRepositoryImpl;
 import uce.edu.ec.api.infraestructure.repository.SucursalRepositoryImpl;
 import uce.edu.ec.api.infraestructure.repository.VehiculoRepositoryImpl;
 
@@ -25,6 +26,9 @@ public class VehiculoService {
 
     @Inject
     private SucursalRepositoryImpl sri;
+
+    @Inject
+    private ReservaVehiculoRepositoryImpl rvi;
 
     public void crearVehiculo(Vehiculo vehiculo) {
 
@@ -176,10 +180,41 @@ public class VehiculoService {
 
     public void eliminarVehiculoId(Integer id) {
 
-        this.buscarVehiculoId(id);
+        Vehiculo vehiculo = this.buscarVehiculoId(id);
+
+        // Contar reservas asociadas al vehículo (usa "vehiculo.id" o "vehiculo.placa" según tu entidad Reserva)
+        long cantidadReservas = this.rvi.count("vehiculo.id", id);
+
+        if (cantidadReservas > 0) {
+            throw new WebApplicationException(
+                    Response.status(Response.Status.BAD_REQUEST)
+                            .entity("No se puede eliminar el vehículo con ID " + id 
+                                    + " (Placa: " + vehiculo.getPlaca() + "). Tiene " 
+                                    + cantidadReservas + " reserva(s) asociada(s).")
+                            .type(MediaType.TEXT_PLAIN)
+                            .build());
+        }
 
         this.vri.deleteById(id);
     }
+
+    public void eliminarVehiculoPlaca(String placa) {
+
+        Vehiculo vehiculo = this.buscarVehiculoPlaca(placa);
+
+    long cantidadReservas = this.rvi.count("vehiculo.placa", placa.trim());
+
+    if (cantidadReservas > 0) {
+        throw new WebApplicationException(
+                Response.status(Response.Status.BAD_REQUEST)
+                        .entity("No se puede eliminar el vehículo con placa " + placa.trim() 
+                                + ". Tiene " + cantidadReservas + " reserva(s) asociada(s).")
+                        .type(MediaType.TEXT_PLAIN)
+                        .build());
+    }
+
+    this.vri.delete(vehiculo);
+}
 
     public Vehiculo buscarVehiculoPlaca(String placa) {
         if (placa == null || placa.trim().isEmpty()) {

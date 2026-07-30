@@ -26,7 +26,7 @@ public class ReservaVehiculoResources {
         return this.rs.buscarReservaVehiculoId(id);
     }
 
-    // http://localhost:8080/reservas/todos
+    //
     @Path("/todos")
     @GET
     public List<ReservaVehiculo> buscarTodos() {
@@ -48,13 +48,13 @@ public class ReservaVehiculoResources {
         rs.crearReservasVehiculo(reservas);
         return reservas;
     }
-    
 
     // http://localhost:8080/reservas/actualizar/{id}
-    @Path("/actualizar/{id}")
     @PUT
+    @Path("/actualizar/{id}")
     public String actualizar(ReservaVehiculo reservaNueva, @PathParam("id") Integer id) {
-        this.rs.actualizarReservaVehiculo(reservaNueva, id);
+        // Invertir el orden: primero el 'id', luego 'reservaNueva'
+        this.rs.actualizarReservaVehiculo(id, reservaNueva);
         return "Reserva de vehículo actualizada correctamente";
     }
 
@@ -92,7 +92,7 @@ public class ReservaVehiculoResources {
     public String reasignarUsuario(
             @PathParam("idReserva") Integer idReserva,
             @PathParam("cedulaUsuario") String idNuevoUsuario) {
-        
+
         this.rs.reasignarUsuario(idReserva, idNuevoUsuario);
         return "Usuario reasignado correctamente a la reserva con ID " + idReserva;
     }
