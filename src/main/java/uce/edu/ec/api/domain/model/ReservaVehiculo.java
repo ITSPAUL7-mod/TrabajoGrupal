@@ -48,17 +48,17 @@ public class ReservaVehiculo extends PanacheEntityBase {
 
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "res_usuario_id")
-    @OnDelete(action = OnDeleteAction.SET_NULL)
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private Usuario usuario;
 
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "res_vendedor_id")
-    @OnDelete(action = OnDeleteAction.SET_NULL)
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private Vendedor vendedor;
 
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "res_vehiculo_id")
-    @OnDelete(action = OnDeleteAction.SET_NULL)
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private Vehiculo vehiculo;
 
     public Integer getId() {

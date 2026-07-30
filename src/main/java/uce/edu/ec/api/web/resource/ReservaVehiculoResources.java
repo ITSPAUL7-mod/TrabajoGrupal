@@ -85,5 +85,26 @@ public class ReservaVehiculoResources {
     public ReservaVehiculo buscarPorPlacaVehiculo(@PathParam("placa") String placa) {
         return this.rs.buscarPorPlaca(placa);
     }
-    
+
+    // http://localhost:8080/reservas/reasignar-usuario/2/usuario/17
+    @Path("/reasignar-usuario/{idReserva}/usuario/{cedulaUsuario}")
+    @PUT
+    public String reasignarUsuario(
+            @PathParam("idReserva") Integer idReserva,
+            @PathParam("cedulaUsuario") String idNuevoUsuario) {
+        
+        this.rs.reasignarUsuario(idReserva, idNuevoUsuario);
+        return "Usuario reasignado correctamente a la reserva con ID " + idReserva;
+    }
+
+    // http://localhost:8080/reservas/reasignar-vendedor/2/vendedor/17
+    @Path("/reasignar-vendedor/{idReserva}/vendedor/{cedulaVendedor}")
+    @PUT
+    public String reasignarVendedor(
+            @PathParam("idReserva") Integer idReserva,
+            @PathParam("cedulaVendedor") String idNuevoVendedor) {
+
+        this.rs.reasignarVendedor(idReserva, idNuevoVendedor);
+        return "Vendedor reasignado correctamente a la reserva con ID " + idReserva;
+    }
 }

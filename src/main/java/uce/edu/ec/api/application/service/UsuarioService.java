@@ -10,6 +10,7 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import uce.edu.ec.api.application.service.interceptor.Auditar;
 import uce.edu.ec.api.domain.model.Usuario;
+import uce.edu.ec.api.infraestructure.repository.ReservaVehiculoRepositoryImpl;
 import uce.edu.ec.api.infraestructure.repository.UsuarioRepositoryImpl;
 
 @ApplicationScoped
@@ -19,6 +20,9 @@ public class UsuarioService {
 
     @Inject
     private UsuarioRepositoryImpl uri;
+
+    @Inject
+    private ReservaVehiculoRepositoryImpl rvs;
 
     public void crearUsuario(Usuario usuario) {
 
@@ -136,4 +140,30 @@ public class UsuarioService {
         this.buscarPorCedula(cedula);
         this.uri.delete("cedula", cedula.trim());
     }
+
+    public void eliminarUsuarioCedula(String cedula) {
+        Usuario usuario = this.uri.find("cedula", cedula).firstResult();
+
+        if (usuario == null) {
+            throw new WebApplicationException(
+                    Response.status(Response.Status.NOT_FOUND)
+                            .entity("El usuario con cédula " + cedula + " no existe.")
+                            .type(MediaType.TEXT_PLAIN)
+                            .build());
+        }
+
+        long cantidadReservas = this.rvs.count("usuario.cedula", cedula);
+
+        if (cantidadReservas > 0) {
+            throw new WebApplicationException(
+                    Response.status(Response.Status.BAD_REQUEST)
+                            .entity("No se puede eliminar el usuario con cédula " + cedula
+                                    + ". Tiene " + cantidadReservas + " reserva(s) asociada(s).")
+                            .type(MediaType.TEXT_PLAIN)
+                            .build());
+        }
+
+        this.uri.delete(usuario);
+    }
+
 }

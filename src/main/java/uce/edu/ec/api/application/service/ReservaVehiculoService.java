@@ -240,4 +240,34 @@ public class ReservaVehiculoService {
         }
         return reserva;
     }
+
+    public void reasignarUsuario(Integer idReserva, String cedulaUsuario) {
+        ReservaVehiculo reserva = this.buscarReservaVehiculoId(idReserva);
+        Usuario nuevoUsuario = this.uri.find("cedula", cedulaUsuario).firstResult();
+
+        if (nuevoUsuario == null) {
+            throw new WebApplicationException(
+                    Response.status(Response.Status.NOT_FOUND)
+                            .entity("El nuevo usuario con cédula " + cedulaUsuario + " no existe.")
+                            .type(MediaType.TEXT_PLAIN)
+                            .build());
+        }
+
+        reserva.setUsuario(nuevoUsuario);
+    }
+
+    public void reasignarVendedor(Integer idReserva, String cedulaVendedor) {
+        ReservaVehiculo reserva = this.buscarReservaVehiculoId(idReserva);
+        Vendedor nuevoVendedor = this.vri.find("cedulaVendedor", cedulaVendedor).firstResult();
+
+        if (nuevoVendedor == null) {
+            throw new WebApplicationException(
+                    Response.status(Response.Status.NOT_FOUND)
+                            .entity("El nuevo vendedor con cédula " + cedulaVendedor + " no existe.")
+                            .type(MediaType.TEXT_PLAIN)
+                            .build());
+        }
+
+        reserva.setVendedor(nuevoVendedor);
+    }
 }

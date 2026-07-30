@@ -5,11 +5,14 @@ import java.util.List;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
+import jakarta.ws.rs.BadRequestException;
+import jakarta.ws.rs.NotFoundException;
 import jakarta.ws.rs.WebApplicationException;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import uce.edu.ec.api.application.service.interceptor.Auditar;
 import uce.edu.ec.api.domain.model.Vendedor;
+import uce.edu.ec.api.infraestructure.repository.ReservaVehiculoRepositoryImpl;
 import uce.edu.ec.api.infraestructure.repository.VendedorRepositoryImpl;
 
 @ApplicationScoped
@@ -19,6 +22,9 @@ public class VendedorService {
 
     @Inject
     private VendedorRepositoryImpl vri;
+
+    @Inject
+    private ReservaVehiculoRepositoryImpl rvs;
 
     public void crearVendedor(Vendedor vendedor) {
 
@@ -142,5 +148,31 @@ public class VendedorService {
         }
 
         return vendedor;
+    }
+
+    public void eliminarVendedorCedula(String cedulaVendedor) {
+        Vendedor vendedor = this.vri.find("cedulaVendedor", cedulaVendedor).firstResult();
+        
+        if (vendedor == null) {
+            throw new WebApplicationException(
+                    Response.status(Response.Status.NOT_FOUND)
+                            .entity("El vendedor con cédula " + cedulaVendedor + " no existe.")
+                            .type(MediaType.TEXT_PLAIN)
+                            .build());
+        }
+
+        // 3. Contar reservas asociadas al vendedor
+        long cantidadReservas = this.rvs.count("vendedor.cedulaVendedor", cedulaVendedor);
+        
+        if (cantidadReservas > 0) {
+            throw new WebApplicationException(
+                    Response.status(Response.Status.BAD_REQUEST)
+                            .entity("No se puede eliminar el vendedor con cédula " + cedulaVendedor 
+                                    + ". Tiene " + cantidadReservas + " reserva(s) asociada(s).")
+                            .type(MediaType.TEXT_PLAIN)
+                            .build());
+        }
+
+        this.vri.delete(vendedor);
     }
 }
