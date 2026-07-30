@@ -60,7 +60,8 @@ public class UsuarioResources {
     // http://localhost:8080/usuarios/eliminar/1712345678
     @Path("/eliminar/{cedula}")
     @DELETE
-    public void eliminar(@PathParam("cedula") String cedula) {
+    public String eliminar(@PathParam("cedula") String cedula) {
         this.us.eliminarUsuarioCedula(cedula);
+        return "Usuario eliminaod correctamente";
     }
 }

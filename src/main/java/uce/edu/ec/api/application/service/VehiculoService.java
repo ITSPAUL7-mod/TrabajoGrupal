@@ -83,8 +83,7 @@ public class VehiculoService {
 
         this.vri.persist(vehiculo);
     }
-    
-    @Transactional
+
     public void crearVehiculos(List<Vehiculo> vehiculos) {
 
         if (vehiculos == null || vehiculos.isEmpty()) {
@@ -113,7 +112,7 @@ public class VehiculoService {
         Vehiculo base = this.buscarVehiculoId(id);
 
         if (vehiculo.getPlaca() != null && !vehiculo.getPlaca().trim().isEmpty()) {
-            if (!vehiculo.getPlaca().equalsIgnoreCase(base.getPlaca())) {
+            if (!vehiculo.getPlaca().trim().equalsIgnoreCase(base.getPlaca())) {
                 Vehiculo placaExistente = this.vri.find("placa", vehiculo.getPlaca().trim()).firstResult();
                 if (placaExistente != null) {
                     throw new WebApplicationException(
@@ -122,16 +121,16 @@ public class VehiculoService {
                                     .type(MediaType.TEXT_PLAIN)
                                     .build());
                 }
-                base.setPlaca(vehiculo.getPlaca());
+                base.setPlaca(vehiculo.getPlaca().trim());
             }
         }
 
         if (vehiculo.getMarca() != null && !vehiculo.getMarca().trim().isEmpty()) {
-            base.setMarca(vehiculo.getMarca());
+            base.setMarca(vehiculo.getMarca().trim());
         }
 
         if (vehiculo.getModelo() != null && !vehiculo.getModelo().trim().isEmpty()) {
-            base.setModelo(vehiculo.getModelo());
+            base.setModelo(vehiculo.getModelo().trim());
         }
 
         if (vehiculo.getAnio() != null) {
@@ -139,6 +138,7 @@ public class VehiculoService {
         }
 
         if (vehiculo.getEstadoDisponibilidad() != null) {
+            validarEstadoVehiculo(vehiculo.getEstadoDisponibilidad());
             base.setEstadoDisponibilidad(vehiculo.getEstadoDisponibilidad());
         }
 
@@ -182,14 +182,15 @@ public class VehiculoService {
 
         Vehiculo vehiculo = this.buscarVehiculoId(id);
 
-        // Contar reservas asociadas al vehículo (usa "vehiculo.id" o "vehiculo.placa" según tu entidad Reserva)
+        // Contar reservas asociadas al vehículo (usa "vehiculo.id" o "vehiculo.placa"
+        // según tu entidad Reserva)
         long cantidadReservas = this.rvi.count("vehiculo.id", id);
 
         if (cantidadReservas > 0) {
             throw new WebApplicationException(
                     Response.status(Response.Status.BAD_REQUEST)
-                            .entity("No se puede eliminar el vehículo con ID " + id 
-                                    + " (Placa: " + vehiculo.getPlaca() + "). Tiene " 
+                            .entity("No se puede eliminar el vehículo con ID " + id
+                                    + " (Placa: " + vehiculo.getPlaca() + "). Tiene "
                                     + cantidadReservas + " reserva(s) asociada(s).")
                             .type(MediaType.TEXT_PLAIN)
                             .build());
@@ -202,19 +203,19 @@ public class VehiculoService {
 
         Vehiculo vehiculo = this.buscarVehiculoPlaca(placa);
 
-    long cantidadReservas = this.rvi.count("vehiculo.placa", placa.trim());
+        long cantidadReservas = this.rvi.count("vehiculo.placa", placa.trim());
 
-    if (cantidadReservas > 0) {
-        throw new WebApplicationException(
-                Response.status(Response.Status.BAD_REQUEST)
-                        .entity("No se puede eliminar el vehículo con placa " + placa.trim() 
-                                + ". Tiene " + cantidadReservas + " reserva(s) asociada(s).")
-                        .type(MediaType.TEXT_PLAIN)
-                        .build());
+        if (cantidadReservas > 0) {
+            throw new WebApplicationException(
+                    Response.status(Response.Status.BAD_REQUEST)
+                            .entity("No se puede eliminar el vehículo con placa " + placa.trim()
+                                    + ". Tiene " + cantidadReservas + " reserva(s) asociada(s).")
+                            .type(MediaType.TEXT_PLAIN)
+                            .build());
+        }
+
+        this.vri.delete(vehiculo);
     }
-
-    this.vri.delete(vehiculo);
-}
 
     public Vehiculo buscarVehiculoPlaca(String placa) {
         if (placa == null || placa.trim().isEmpty()) {
@@ -269,4 +270,13 @@ public class VehiculoService {
         return vehiculos;
     }
 
+    private void validarEstadoVehiculo(EstadoDisponibilidad estado) {
+        if (estado != EstadoDisponibilidad.DISPONIBLE && estado != EstadoDisponibilidad.RESERVADO) {
+            throw new WebApplicationException(
+                    Response.status(Response.Status.BAD_REQUEST)
+                            .entity("Estado no válido para Vehículo. Estados permitidos: DISPONIBLE, RESERVADO.")
+                            .type(MediaType.TEXT_PLAIN)
+                            .build());
+        }
+    }
 }

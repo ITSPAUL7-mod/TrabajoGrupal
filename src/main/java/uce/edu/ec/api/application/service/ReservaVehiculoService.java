@@ -142,7 +142,6 @@ public class ReservaVehiculoService {
         return this.rri.findAll().list();
     }
 
-    @Transactional
     public void actualizarReservaVehiculo(Integer id, ReservaVehiculo reserva) {
 
         ReservaVehiculo reservaExistente = this.rri.findById(id);
@@ -258,33 +257,33 @@ public class ReservaVehiculoService {
         return reserva;
     }
 
-    public void reasignarUsuario(Integer idReserva, String cedulaUsuario) {
-        ReservaVehiculo reserva = this.buscarReservaVehiculoId(idReserva);
-        Usuario nuevoUsuario = this.uri.find("cedula", cedulaUsuario).firstResult();
 
-        if (nuevoUsuario == null) {
-            throw new WebApplicationException(
-                    Response.status(Response.Status.NOT_FOUND)
-                            .entity("El nuevo usuario con cédula " + cedulaUsuario + " no existe.")
-                            .type(MediaType.TEXT_PLAIN)
-                            .build());
+    public void cancelarReserva(Integer idReserva) {
+        ReservaVehiculo reserva = this.rri.findById(idReserva);
+        if (reserva == null) {
+            throw new WebApplicationException("Reserva no encontrada", 404);
         }
 
-        reserva.setUsuario(nuevoUsuario);
+        reserva.setEstado(EstadoDisponibilidad.CANCELADA);
+
+        Vehiculo vehiculo = reserva.getVehiculo();
+        if (vehiculo != null) {
+            vehiculo.setEstadoDisponibilidad(EstadoDisponibilidad.DISPONIBLE);
+        }
+
     }
 
-    public void reasignarVendedor(Integer idReserva, String cedulaVendedor) {
-        ReservaVehiculo reserva = this.buscarReservaVehiculoId(idReserva);
-        Vendedor nuevoVendedor = this.vri.find("cedulaVendedor", cedulaVendedor).firstResult();
-
-        if (nuevoVendedor == null) {
-            throw new WebApplicationException(
-                    Response.status(Response.Status.NOT_FOUND)
-                            .entity("El nuevo vendedor con cédula " + cedulaVendedor + " no existe.")
-                            .type(MediaType.TEXT_PLAIN)
-                            .build());
+    public void finalizarReserva(Integer idReserva) {
+        ReservaVehiculo reserva = this.rri.findById(idReserva);
+        if (reserva == null) {
+            throw new WebApplicationException("Reserva no encontrada", 404);
         }
 
-        reserva.setVendedor(nuevoVendedor);
+        reserva.setEstado(EstadoDisponibilidad.FINALIZADA);
+
+        Vehiculo vehiculo = reserva.getVehiculo();
+        if (vehiculo != null) {
+            vehiculo.setEstadoDisponibilidad(EstadoDisponibilidad.DISPONIBLE);
+        }
     }
 }

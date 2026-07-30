@@ -65,7 +65,8 @@ public class VendedorResources {
     // http://localhost:8080/vendedores/eliminar/1790000001
     @Path("/eliminar/{cedula}")
     @DELETE
-    public void eliminar(@PathParam("cedula") String cedula) {
+    public String  eliminar(@PathParam("cedula") String cedula) {
         this.vs.eliminarVendedorCedula(cedula);
+        return "Vendedor eliminado correctamente";
     }
 }

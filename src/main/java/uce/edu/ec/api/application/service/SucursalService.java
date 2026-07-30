@@ -10,7 +10,10 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import uce.edu.ec.api.application.service.interceptor.Auditar;
 import uce.edu.ec.api.domain.model.Sucursal;
+import uce.edu.ec.api.domain.model.Vehiculo;
+import uce.edu.ec.api.infraestructure.repository.ReservaVehiculoRepositoryImpl;
 import uce.edu.ec.api.infraestructure.repository.SucursalRepositoryImpl;
+import uce.edu.ec.api.infraestructure.repository.VehiculoRepositoryImpl;
 
 @ApplicationScoped
 @Transactional
@@ -19,6 +22,12 @@ public class SucursalService {
 
     @Inject
     private SucursalRepositoryImpl sri;
+
+    @Inject
+    private VehiculoRepositoryImpl vri;
+
+    @Inject
+    private ReservaVehiculoRepositoryImpl rvri;
 
     public void crearSucursal(Sucursal sucursal) {
 
@@ -57,7 +66,6 @@ public class SucursalService {
         this.sri.persist(sucursal);
     }
 
-    @Transactional
     public void crearSucursales(List<Sucursal> sucursales) {
 
         if (sucursales == null || sucursales.isEmpty()) {
@@ -142,11 +150,33 @@ public class SucursalService {
         return sucursal;
     }
 
-    public void eliminarSucursalId(Integer id) {
+    public void eliminarSucursalId(Integer idSucursal) {
+        
+        Sucursal sucursal = sri.findById(idSucursal);
+        if (sucursal == null) {
+            throw new WebApplicationException(
+                    Response.status(Response.Status.NOT_FOUND)
+                            .entity("No existe la sucursal con ID: " + idSucursal)
+                            .type(MediaType.TEXT_PLAIN)
+                            .build());
+        }
+        List<Vehiculo> vehiculos = vri.list("sucursal.id", idSucursal);
+        if (!vehiculos.isEmpty()) {
+            throw new WebApplicationException(
+                    Response.status(Response.Status.BAD_REQUEST)
+                            .entity("No se puede eliminar la sucursal porque tiene vehículos asignados")
+                            .type(MediaType.TEXT_PLAIN)
+                            .build());
+        }
+        long reservasAsociadas = rvri.count("vehiculo.sucursal.id", idSucursal);
+        if (reservasAsociadas > 0) {
+            throw new WebApplicationException(
+                    Response.status(Response.Status.BAD_REQUEST)
+                            .entity("No se puede eliminar la sucursal porque sus vehículos tienen reservas asociadas")
+                            .type(MediaType.TEXT_PLAIN)
+                            .build());
+        }
 
-        this.buscarSucursalId(id);
-
-        this.sri.deleteById(id);
+        sri.delete(sucursal);
     }
-
 }
