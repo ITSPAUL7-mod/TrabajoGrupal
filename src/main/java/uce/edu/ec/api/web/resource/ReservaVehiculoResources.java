@@ -101,4 +101,12 @@ public class ReservaVehiculoResources {
         this.rs.finalizarReserva(id);
         return "Reserva finalizada y vehículo liberado exitosamente";
     }
+
+    // http://localhost:8080/reservas/1/confirmar
+    @Path("/{id}/confirmar")
+    @PUT
+    public String confirmar(@PathParam("id") Integer id) {
+        this.rs.confirmarReserva(id);
+        return "Reserva confirmada y vehículo dado al usuario correctamente";
+    }
 }

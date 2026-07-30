@@ -286,4 +286,18 @@ public class ReservaVehiculoService {
             vehiculo.setEstadoDisponibilidad(EstadoDisponibilidad.DISPONIBLE);
         }
     }
+
+    public void confirmarReserva(Integer idReserva) {
+        ReservaVehiculo reserva = this.rri.findById(idReserva);
+        if (reserva == null) {
+            throw new WebApplicationException("Reserva no encontrada", 404);
+        }
+
+        reserva.setEstado(EstadoDisponibilidad.CONFIRMADA);
+
+        Vehiculo vehiculo = reserva.getVehiculo();
+        if (vehiculo != null) {
+            vehiculo.setEstadoDisponibilidad(EstadoDisponibilidad.CONFIRMADA);
+        }
+    }
 }
