@@ -16,8 +16,6 @@ import uce.edu.ec.api.application.service.VendedorService;
 import uce.edu.ec.api.domain.model.Vendedor;
 
 @Path("/vendedores")
-@Produces(MediaType.APPLICATION_JSON)
-@Consumes(MediaType.APPLICATION_JSON)
 public class VendedorResources {
 
     @Inject

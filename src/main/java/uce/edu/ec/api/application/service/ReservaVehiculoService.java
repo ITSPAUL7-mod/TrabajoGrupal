@@ -231,31 +231,6 @@ public class ReservaVehiculoService {
         return reserva;
     }
 
-    public ReservaVehiculo buscarPorCedulaUsuario(String cedula) {
-        if (cedula == null || cedula.trim().isEmpty()) {
-            throw new WebApplicationException("La cédula del usuario para la búsqueda no puede estar vacía", 400);
-        }
-
-        ReservaVehiculo reserva = this.rri.find("usuario.cedula", cedula.trim()).firstResult();
-        if (reserva == null) {
-            throw new WebApplicationException("No existen reservas registradas con la cédula de usuario: " + cedula,
-                    404);
-        }
-        return reserva;
-    }
-
-    public ReservaVehiculo buscarPorCedulaVendedor(String cedulaVendedor) {
-        if (cedulaVendedor == null || cedulaVendedor.trim().isEmpty()) {
-            throw new WebApplicationException("La cédula del vendedor para la búsqueda no puede estar vacía", 400);
-        }
-
-        ReservaVehiculo reserva = this.rri.find("vendedor.cedulaVendedor", cedulaVendedor.trim()).firstResult();
-        if (reserva == null) {
-            throw new WebApplicationException(
-                    "No existen reservas registradas con la cédula de vendedor: " + cedulaVendedor, 404);
-        }
-        return reserva;
-    }
 
     public void cancelarReserva(Integer idReserva) {
         ReservaVehiculo reserva = this.rri.findById(idReserva);

@@ -50,7 +50,7 @@ uce.edu.ec
  └── web.resource                -> XxxxResources con los endpoints JAX-RS
 ```
 
-Los endpoints reciben y devuelven directamente las entidades. Para las entidades con relaciones (`Vehiculo`, `ReservaVehiculo`, `Factura`) el JSON de entrada envía el objeto relacionado anidado, indicando solo el dato necesario para ubicarlo (`id`, `cedula`, `cedulaVendedor` o `placa`); el servicio se encarga de buscar la entidad real en la base de datos antes de guardar.
+Los endpoints reciben y devuelven directamente las entidades. Para las entidades con relaciones (`Vehiculo`, `ReservaVehiculo`, `Vendedores`) el JSON de entrada envía el objeto relacionado anidado, indicando solo el dato necesario para ubicarlo; el servicio se encarga de buscar la entidad real en la base de datos antes de guardar.
 
 ## 5. Endpoints disponibles
 
@@ -69,73 +69,22 @@ Recursos:
 - `/usuarios`
 - `/vendedores`
 - `/sucursales`
-- `/vehiculos` (además `GET /vehiculos/porPlaca/{placa}`)
+- `/vehiculos` 
 - `/reservas`
 - `/auditoria`
 - `/estado-disponibilidad`
 
-## 6. Orden de creación en Postman (respeta las FK)
+## 6. Orden de creación en Postman
 
 Crea los recursos en este orden exacto para no violar restricciones de clave foránea.
 
 ### 6.1 POST `http://localhost:8080/usuarios/guardar`
-```json
-{
-  "cedula": "1712345678",
-  "nombre": "Ana Torres",
-  "correo": "ana.torres@uce.edu.ec"
-}
-```
 
 ### 6.2 POST `http://localhost:8080/vendedores/guardar`
-```json
-{
-  "cedulaVendedor": "1798765432",
-  "nombre": "Carlos Pazmiño",
-  "telefono": "0991234567"
-}
-```
 
 ### 6.3 POST `http://localhost:8080/sucursales/guardar`
-```json
-{
-  "nombre": "Sucursal Norte",
-  "ciudad": "Quito",
-  "direccion": "Av. 6 de Diciembre N34-120"
-}
-```
 
 ### 6.4 POST `http://localhost:8080/vehiculos/guardar`
-```json
-{
-  "placa": "PBA-1023",
-  "marca": "Chevrolet",
-  "modelo": "Chevrolet Grand Vitara",
-  "anio": 2005,
-  "estadoDisponibilidad": "DISPONIBLE",
-  "sucursal": { 
-    "id": 1 
-  }
-}
-```
+
 ### 6.5 POST `http://localhost:8080/reservas/guardar`
-El servicio busca cada relación por su campo único (`cedula`, `cedulaVendedor`, `placa`), valida que el vehículo exista y esté `DISPONIBLE`, calcula el `total` del precio, y lo cambia a `RESERVADO`.
-```json
-{
-  "fechaReserva": "2026-07-28",
-  "fechaInicio": "2026-08-01",
-  "fechaFin": "2026-08-05",
-  "estado": "CONFIRMADA",
-  "total": 1500,
-  "usuario": { 
-    "cedula": "1712345678" 
-  },
-  "vendedor": { 
-    "cedulaVendedor": "1790000001" 
-  },
-  "vehiculo": { 
-    "id": 1,
-    "placa": "PBA-1023"
-  }
-}
-```
+
